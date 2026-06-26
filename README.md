@@ -49,11 +49,13 @@ Create a free MongoDB Atlas cluster (or run MongoDB locally), create a database 
 
 If MongoDB is not configured or unavailable, the form API returns a clear `503` response rather than losing submissions.
 
-## Gemini and deployment notes
+## Gemini and Vercel deployment notes
 
 - Create a Google AI Studio key with Gemini API access, then set `GEMINI_API_KEY` in your hosting provider's server-side environment variables.
 - Do **not** use a `VITE_GEMINI_API_KEY`; Vite exposes `VITE_*` values to every visitor.
-- Deploy the Express service alongside the app (or as serverless API functions). Set `CLIENT_ORIGIN` to the deployed frontend URL when frontend and API are hosted on separate origins. Set `VITE_API_BASE_URL` to that deployed API URL only if it differs from the frontend origin.
+- This repo includes Vercel serverless routes in `api/`, so the deployed frontend can call `/api/chat`, `/api/appointments`, `/api/contact`, and `/api/health` on the same domain.
+- In Vercel Project Settings -> Environment Variables, add `GEMINI_API_KEY`, `GEMINI_MODEL`, and `MONGODB_URI`, then redeploy. `GEMINI_MODEL` can be omitted to use `gemini-2.5-flash`.
+- Do not set `VITE_API_BASE_URL` on Vercel unless your API is hosted on a separate domain. If you do host the API separately, also set `CLIENT_ORIGIN` to your deployed frontend URL.
 - If your account does not support the default model, set `GEMINI_MODEL` to a Gemini model available to that key.
 - Workshop contact details in `server/knowledgeBase.js` and the visible site are intentional placeholders; replace them before launch.
 
