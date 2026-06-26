@@ -1,0 +1,4 @@
+/* Brand-safe image override: workshop-only visual, no unrelated vehicle brand. */
+.hero {
+  background-image: url('https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?auto=format&fit=crop&w=2000&q=90');
+}
